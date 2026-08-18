@@ -1,0 +1,10 @@
+{
+    "configurations": [
+        {
+            "name": "Flutter (lib/features/restaurant/restaurant_registration/domain/usecases/restaurant_get_by_id.dart)",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/features/restaurant/restaurant_registration/domain/usecases/restaurant_get_by_id.dart"
+        }
+    ]
+}
