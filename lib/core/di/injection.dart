@@ -15,7 +15,17 @@ import 'package:swift_bite/features/auth/domain/usecase/user_login.dart';
 import 'package:swift_bite/features/auth/domain/usecase/user_logout.dart';
 import 'package:swift_bite/features/auth/domain/usecase/user_signup.dart';
 import 'package:swift_bite/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:swift_bite/features/restaurant_registration/data/data_sources/restaurant_remote_data_source.dart';
+import 'package:swift_bite/features/restaurant/data/data_sources/restaurant_menu_remote_data_source.dart';
+import 'package:swift_bite/features/restaurant/data/repository/restaurant_menu_repository_impl.dart';
+import 'package:swift_bite/features/restaurant/domain/repository/restaurant_menu_repository.dart';
+import 'package:swift_bite/features/restaurant/domain/usecase/add_menu_item_usercase.dart';
+import 'package:swift_bite/features/restaurant/domain/usecase/delete_menu_item_usecase.dart';
+import 'package:swift_bite/features/restaurant/domain/usecase/get_all_menu_items_usecase.dart';
+import 'package:swift_bite/features/restaurant/domain/usecase/update_menu_item_availability_usecase.dart';
+import 'package:swift_bite/features/restaurant/domain/usecase/update_menu_item_usecase.dart';
+import 'package:swift_bite/features/restaurant/domain/usecase/watch_menu_items_usecase.dart';
+import 'package:swift_bite/features/restaurant/presentation/bloc/menu_items_bloc.dart';
+import 'package:swift_bite/features/restaurant_registration/data/data_sources/restaurant_registration_remote_data_source.dart';
 import 'package:swift_bite/features/restaurant_registration/data/repository/restaurant_registration_repository_impl.dart';
 import 'package:swift_bite/features/restaurant_registration/domain/repository/restaurant_registration_repository.dart';
 import 'package:swift_bite/features/restaurant_registration/domain/usecases/register_restaurant.dart';
@@ -52,6 +62,7 @@ Future<void> initDependencies() async {
 
   _initAuth();
   _initRestaurantRegistration();
+  _initMenu();
 }
 
 void _initAuth() {
@@ -111,5 +122,45 @@ void _initRestaurantRegistration() {
     )
     ..registerFactory<RestaurantRegistrationSubmitBloc>(
       () => RestaurantRegistrationSubmitBloc(useCase: serviceLocator()),
+    );
+}
+
+void _initMenu() {
+  serviceLocator
+    ..registerLazySingleton<RestaurantMenuRemoteDataSource>(
+      () => RestaurantMenuRemoteDataSourceImpl(
+        firestore: serviceLocator(),
+        client: http.Client(),
+      ),
+    )
+    ..registerLazySingleton<RestaurantMenuRepository>(
+      () => RestaurantMenuRepositoryImpl(dataSource: serviceLocator()),
+    )
+    ..registerLazySingleton<AddMenuItemUseCase>(
+      () => AddMenuItemUseCase(serviceLocator()),
+    )
+    ..registerLazySingleton<GetAllMenuItemsUseCase>(
+      () => GetAllMenuItemsUseCase(serviceLocator()),
+    )
+    ..registerLazySingleton<WatchMenuItemsUseCase>(
+      () => WatchMenuItemsUseCase(serviceLocator()),
+    )
+    ..registerLazySingleton<UpdateMenuItemUseCase>(
+      () => UpdateMenuItemUseCase(serviceLocator()),
+    )
+    ..registerLazySingleton<UpdateMenuItemAvailabilityUseCase>(
+      () => UpdateMenuItemAvailabilityUseCase(serviceLocator()),
+    )
+    ..registerLazySingleton<DeleteMenuItemUseCase>(
+      () => DeleteMenuItemUseCase(serviceLocator()),
+    )
+    ..registerFactory<MenuBloc>(
+      () => MenuBloc(
+        watchMenuItems: serviceLocator(),
+        addMenuItem: serviceLocator(),
+        updateMenuItem: serviceLocator(),
+        updateMenuItemAvailability: serviceLocator(),
+        deleteMenuItem: serviceLocator(),
+      ),
     );
 }

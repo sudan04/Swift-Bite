@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:swift_bite/core/common/entities/user_roles.dart';
+import 'package:swift_bite/core/common/models/user_roles.dart';
 
 class RolePicker extends StatefulWidget {
   final ValueChanged<String> onRoleSelected;

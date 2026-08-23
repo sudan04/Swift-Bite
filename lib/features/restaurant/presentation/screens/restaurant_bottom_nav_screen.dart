@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';
-import 'package:swift_bite/features/restaurant/presentation/screens/menu_items.dart';
-import 'package:swift_bite/features/restaurant/presentation/screens/orders.dart';
+import 'package:swift_bite/features/restaurant/presentation/screens/menu_items_screen.dart';
+import 'package:swift_bite/features/restaurant/presentation/screens/orders_screen.dart';
 import 'package:swift_bite/features/restaurant/presentation/screens/restaurant_dashboard.dart';
 import 'package:swift_bite/features/restaurant/presentation/screens/restaurant_profile.dart';
 
@@ -19,9 +19,9 @@ class _RestaurantBottomNavScreenState extends State<RestaurantBottomNavScreen> {
 
   final pages = [
     const RestaurantDashboard(),
+    const MenuItemsScreen(),
+    const OrdersScreen(),
     const RestaurantProfile(),
-    const Orders(),
-    const MenuItems(),
   ];
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,9 @@ class _RestaurantBottomNavScreenState extends State<RestaurantBottomNavScreen> {
       body: pages[selectedIndex],
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 8,
+          ).copyWith(bottom: 8),
 
           child: GNav(
             onTabChange: (value) => setState(() {
@@ -40,34 +42,23 @@ class _RestaurantBottomNavScreenState extends State<RestaurantBottomNavScreen> {
             hoverColor: Colors.grey[700]!,
             haptic: true,
             tabBorderRadius: 15,
-            tabActiveBorder: Border.all(
-              color: Colors.black,
-              width: 1,
-            ), // tab button border
-            tabBorder: Border.all(
-              color: Colors.grey,
-              width: 1,
-            ), // tab button border
+            tabActiveBorder: Border.all(color: Colors.black, width: 1),
+            tabBorder: Border.all(color: Colors.grey, width: 1),
             tabShadow: [
               BoxShadow(color: Colors.grey.withOpacity(0.5), blurRadius: 8),
-            ], // tab button shadow
-            curve: Curves.easeOutExpo, // tab animation curves
-            duration: Duration(milliseconds: 300), // tab animation duration
-            gap: 8, // the tab button gap between icon and text
-            color: Colors.grey[800], // unselected icon color
-            activeColor: const Color.fromARGB(255, 41, 9, 46), // selected icon and text color
-            iconSize: 30, // tab button icon size
-            tabBackgroundColor: Colors.purple.withOpacity(
-              0.1,
-            ), // selected tab background color
-            padding: EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 12,
-            ), // navigation bar padding
+            ],
+            curve: Curves.easeOutExpo,
+            duration: Duration(milliseconds: 300),
+            gap: 8,
+            color: Colors.grey[800],
+            activeColor: const Color.fromARGB(255, 41, 9, 46),
+            iconSize: 30,
+            tabBackgroundColor: Colors.purple.withOpacity(0.1),
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             tabs: [
               GButton(icon: LineIcons.home, text: 'Home'),
-              GButton(icon: LineIcons.shoppingBag, text: 'Orders'),
               GButton(icon: LineIcons.utensils, text: 'Menu'),
+              GButton(icon: LineIcons.clipboardList, text: 'Orders'),
               GButton(icon: LineIcons.user, text: 'Profile'),
             ],
             textStyle: TextStyle(fontSize: 18),
@@ -76,4 +67,4 @@ class _RestaurantBottomNavScreenState extends State<RestaurantBottomNavScreen> {
       ),
     );
   }
-} 
+}

@@ -55,6 +55,7 @@ dependencies:
   bottom_nav_bar: ^1.0.3
   google_nav_bar: ^5.0.7
   line_icons: ^2.0.3
+  dotted_border: ^3.1.0
 
 dev_dependencies:
   flutter_test:

@@ -10,7 +10,7 @@ class ResRegisterTextField extends StatelessWidget {
     this.validator,
     this.initialValue,
   });
-  
+
   final void Function(String) onChanged;
   final TextInputType? textInputType;
   final String hintText;

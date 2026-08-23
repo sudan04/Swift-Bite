@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:fpdart/fpdart.dart';
 import 'package:swift_bite/core/error/exceptions/server_exception.dart';
 import 'package:swift_bite/core/error/failure.dart';
-import 'package:swift_bite/features/restaurant_registration/data/data_sources/restaurant_remote_data_source.dart';
+import 'package:swift_bite/features/restaurant_registration/data/data_sources/restaurant_registration_remote_data_source.dart';
 import 'package:swift_bite/features/restaurant_registration/data/models/restaurant_model.dart';
 import 'package:swift_bite/features/restaurant_registration/domain/entities/restaurant_entity.dart';
 import 'package:swift_bite/features/restaurant_registration/domain/repository/restaurant_registration_repository.dart';

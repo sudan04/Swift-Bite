@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:swift_bite/core/common/entities/user_roles.dart';
+import 'package:swift_bite/core/common/models/user_roles.dart';
 import 'package:swift_bite/core/common/widgets/loader.dart';
 import 'package:swift_bite/core/services/FireBaseServices/has_restaurant_registered.dart';
 import 'package:swift_bite/core/theme/app_palette.dart';

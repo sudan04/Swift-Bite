@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:swift_bite/core/common/widgets/field_label.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/cubit/restaurant_registration_form_cubit.dart';
-import 'package:swift_bite/features/restaurant_registration/presentation/widgets/field_label.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/widgets/photo_upload_box.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/widgets/res_register_text_field.dart';
 
