@@ -1,6 +1,6 @@
 # swift_bite
 
-A new Flutter project.
+Flutter food delivery app with role-based restaurant, customer, flows — built with Clean Architecture, BLoC, and Firebase.
 
 ## Getting Started
 
