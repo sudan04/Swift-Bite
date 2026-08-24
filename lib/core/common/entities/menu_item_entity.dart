@@ -7,6 +7,7 @@ class MenuItemEntity {
   final String category;
   final bool isVeg;
   final String? description;
+  final int? preparationTime;
 
   const MenuItemEntity({
     required this.name,
@@ -17,5 +18,6 @@ class MenuItemEntity {
     required this.category,
     required this.isVeg,
     this.description,
+    this.preparationTime,
   });
 }

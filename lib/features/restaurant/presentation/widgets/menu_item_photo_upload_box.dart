@@ -6,62 +6,120 @@ import 'package:line_icons/line_icons.dart';
 import 'package:swift_bite/core/utils/pick_image.dart';
 
 class MenuItemPhotoUploadBox extends StatefulWidget {
-  const MenuItemPhotoUploadBox({super.key, required this.onImageSelected});
+  const MenuItemPhotoUploadBox({
+    super.key,
+    required this.onImageSelected,
+    this.initialImageUrl,
+  });
 
   final Function(File) onImageSelected;
+  final String? initialImageUrl;
 
   @override
   State<MenuItemPhotoUploadBox> createState() => _MenuItemPhotoUploadBoxState();
 }
 
 class _MenuItemPhotoUploadBoxState extends State<MenuItemPhotoUploadBox> {
-  File? image;
+  File? pickedImage; 
 
   @override
   Widget build(BuildContext context) {
+    // Once the user picks a new photo, it takes priority over the existing
+    // network image — otherwise fall back to whatever was passed in.
+    final hasPickedImage = pickedImage != null;
+    final hasExistingImage = widget.initialImageUrl != null;
+
     return GestureDetector(
       onTap: () async {
         final picked = await pickImage();
         if (picked != null) {
           widget.onImageSelected(picked);
           setState(() {
-            image = picked;
+            pickedImage = picked;
           });
         }
       },
-      child: image == null
+      child: !hasPickedImage && !hasExistingImage
           ? DottedBorder(
               options: RoundedRectDottedBorderOptions(
                 color: const Color.fromARGB(255, 28, 28, 53),
-                dashPattern: [10, 6],
+                dashPattern: const [10, 6],
                 strokeCap: StrokeCap.round,
-                radius: Radius.circular(10),
+                radius: const Radius.circular(10),
                 strokeWidth: 1,
               ),
               child: Container(
-                color: Color(0xffF1F5F9),
+                color: const Color(0xffF1F5F9),
                 height: 150,
                 width: double.infinity,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
+                  children: const [
                     Icon(LineIcons.utensils, size: 60),
-
                     SizedBox(height: 15),
-
                     Text("Upload dish image", style: TextStyle(fontSize: 20)),
                   ],
                 ),
               ),
             )
-          : ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.file(
-                image!,
-                width: double.infinity,
-                height: 150,
-                fit: BoxFit.fill,
-              ),
+          : Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: hasPickedImage
+                      ? Image.file(
+                          pickedImage!,
+                          width: double.infinity,
+                          height: 150,
+                          fit: BoxFit.fill,
+                        )
+                      : Image.network(
+                          widget.initialImageUrl!,
+                          width: double.infinity,
+                          height: 150,
+                          fit: BoxFit.fill,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Container(
+                                color: const Color(0xffF1F5F9),
+                                height: 150,
+                                width: double.infinity,
+                                child: const Icon(
+                                  Icons.image_not_supported,
+                                  size: 40,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                          loadingBuilder: (context, child, progress) {
+                            if (progress == null) return child;
+                            return Container(
+                              color: const Color(0xffF1F5F9),
+                              height: 150,
+                              width: double.infinity,
+                              alignment: Alignment.center,
+                              child: const CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            );
+                          },
+                        ),
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Colors.black54,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.edit,
+                      size: 16,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
             ),
     );
   }

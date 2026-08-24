@@ -20,14 +20,22 @@ class MenuItemAdded extends MenuEvent {
   final String restaurantId;
   final MenuItemEntity item;
   final File? photo;
-  const MenuItemAdded({required this.restaurantId, required this.item, this.photo});
+  const MenuItemAdded({
+    required this.restaurantId,
+    required this.item,
+    this.photo,
+  });
 }
 
 class MenuItemUpdated extends MenuEvent {
   final String restaurantId;
   final MenuItemEntity item;
   final File? photo;
-  const MenuItemUpdated({required this.restaurantId, required this.item, this.photo});
+  const MenuItemUpdated({
+    required this.restaurantId,
+    required this.item,
+    this.photo,
+  });
 }
 
 class MenuItemAvailabilityToggled extends MenuEvent {

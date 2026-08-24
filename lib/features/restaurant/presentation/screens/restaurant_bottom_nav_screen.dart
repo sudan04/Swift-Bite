@@ -4,7 +4,7 @@ import 'package:line_icons/line_icons.dart';
 import 'package:swift_bite/features/restaurant/presentation/screens/menu_items_screen.dart';
 import 'package:swift_bite/features/restaurant/presentation/screens/orders_screen.dart';
 import 'package:swift_bite/features/restaurant/presentation/screens/restaurant_dashboard.dart';
-import 'package:swift_bite/features/restaurant/presentation/screens/restaurant_profile.dart';
+import 'package:swift_bite/features/restaurant/presentation/screens/restaurant_profile_screen.dart';
 
 class RestaurantBottomNavScreen extends StatefulWidget {
   const RestaurantBottomNavScreen({super.key});
@@ -21,7 +21,7 @@ class _RestaurantBottomNavScreenState extends State<RestaurantBottomNavScreen> {
     const RestaurantDashboard(),
     const MenuItemsScreen(),
     const OrdersScreen(),
-    const RestaurantProfile(),
+    const RestaurantProfileScreen(),
   ];
   @override
   Widget build(BuildContext context) {

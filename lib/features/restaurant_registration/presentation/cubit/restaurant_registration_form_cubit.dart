@@ -14,7 +14,7 @@ class RestaurantRegistrationFormCubit
   void previousStep() =>
       emit(state.copyWith(currentStep: state.currentStep - 1));
 
-  // ---- Step 1: Basic Info ----
+  // Step 1: Basic Info 
   void updateRestaurantPhoto(File file) =>
       emit(state.copyWith(restaurantPhoto: file));
 
@@ -31,7 +31,7 @@ class RestaurantRegistrationFormCubit
     emit(state.copyWith(phoneNumber: value));
   }
 
-  // ---- Step 2: Restaurant Location ----
+  // Step 2: Restaurant Location
   void updatePinLocation(double lat, double lng) =>
       emit(state.copyWith(latitude: lat, longitude: lng));
 
@@ -50,7 +50,7 @@ class RestaurantRegistrationFormCubit
   void updateMinOrderAmount(double value) =>
       emit(state.copyWith(minOrderAmount: value));
 
-  // ---- Step 3: Delivery Setup ----
+  //Step 3: Delivery Setup
   void updateDeliveryFee(double value) =>
       emit(state.copyWith(deliveryFee: value));
 
@@ -66,7 +66,7 @@ class RestaurantRegistrationFormCubit
   void updateBankAccountNumber(String value) =>
       emit(state.copyWith(bankAccountNumber: value));
 
-  // ---- Step validation ----
+  // Step validation
   bool isStepValid(int step) {
     switch (step) {
       case 1:

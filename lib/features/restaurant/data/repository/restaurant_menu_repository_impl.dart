@@ -92,6 +92,8 @@ class RestaurantMenuRepositoryImpl implements RestaurantMenuRepository {
         isAvailable: item.isAvailable,
         isVeg: item.isVeg,
         price: item.price,
+        preparationTime: item.preparationTime,
+        description: item.description,
       );
 
       await dataSource.updateMenuItem(restaurantId: restaurantId, item: model);

@@ -15,6 +15,8 @@ class AddMenuForm extends StatefulWidget {
 
   final MenuItemEntity? menuItem;
 
+  bool get isEditing => menuItem != null;
+
   @override
   State<AddMenuForm> createState() => _AddMenuFormState();
 }
@@ -28,18 +30,41 @@ class _AddMenuFormState extends State<AddMenuForm> {
   final TextEditingController _descriptionCon = TextEditingController();
   final TextEditingController _priceCon = TextEditingController();
   final TextEditingController _pretationTimeCon = TextEditingController();
-  String selectedCategory = categories[0];
+  late String selectedCategory;
   bool isVeg = false;
   bool isAvailable = true;
-  File? selectedImage;
+  File? selectedImage; // a newly-picked photo, if any
+  String? existingImageUrl; // the item's current photo, when editing
+
+  @override
+  void initState() {
+    super.initState();
+    selectedCategory = categories[0];
+
+    final item = widget.menuItem;
+    if (item != null) {
+      _dishNameCon.text = item.name;
+      _descriptionCon.text = item.description ?? '';
+      _priceCon.text = item.price.toString();
+      selectedCategory = categories.contains(item.category)
+          ? item.category
+          : categories[0];
+      isVeg = item.isVeg;
+      isAvailable = item.isAvailable;
+      existingImageUrl = item.image;
+      _pretationTimeCon.text = item.preparationTime != null
+          ? item.preparationTime.toString()
+          : "";
+    }
+  }
 
   @override
   void dispose() {
-    super.dispose();
     _dishNameCon.dispose();
     _descriptionCon.dispose();
     _priceCon.dispose();
     _pretationTimeCon.dispose();
+    super.dispose();
   }
 
   @override
@@ -48,37 +73,36 @@ class _AddMenuFormState extends State<AddMenuForm> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Add menu item",
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          widget.isEditing ? "Edit menu item" : "Add menu item",
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // dish image upload
+                  // dish image upload — shows existing photo if editing and none picked yet
                   MenuItemPhotoUploadBox(
+                    initialImageUrl: existingImageUrl,
                     onImageSelected: (picked) {
-                      selectedImage = picked;
+                      setState(() => selectedImage = picked);
                     },
                   ),
 
-                  SizedBox(height: 15),
-                  //dish name
+                  const SizedBox(height: 15),
                   FieldLabel("Dish name*"),
                   AddMenuField(
                     hintText: "Chicken MO:MO",
                     controller: _dishNameCon,
                   ),
 
-                  SizedBox(height: 15),
-                  // description
+                  const SizedBox(height: 15),
                   FieldLabel("Description"),
                   AddMenuField(
                     hintText: "Steamed dumplings filled with chicken...",
@@ -87,8 +111,7 @@ class _AddMenuFormState extends State<AddMenuForm> {
                     textInputType: TextInputType.text,
                   ),
 
-                  SizedBox(height: 15),
-                  //price
+                  const SizedBox(height: 15),
                   FieldLabel("Price(रू)*"),
                   AddMenuField(
                     hintText: "180",
@@ -96,7 +119,7 @@ class _AddMenuFormState extends State<AddMenuForm> {
                     textInputType: TextInputType.number,
                   ),
 
-                  SizedBox(height: 15),
+                  const SizedBox(height: 15),
                   FieldLabel("Category*"),
                   Container(
                     width: double.infinity,
@@ -129,19 +152,18 @@ class _AddMenuFormState extends State<AddMenuForm> {
                       ),
                     ),
                   ),
-                  //preparation time
-                  SizedBox(height: 15),
+
+                  const SizedBox(height: 15),
                   FieldLabel("Preparation time(min)"),
                   AddMenuField(hintText: "15", controller: _pretationTimeCon),
 
-                  SizedBox(height: 15),
-                  // is veg
+                  const SizedBox(height: 15),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: const [
                           Text(
                             "Vegetarian",
                             style: TextStyle(
@@ -155,26 +177,20 @@ class _AddMenuFormState extends State<AddMenuForm> {
                           ),
                         ],
                       ),
-
                       Switch(
                         value: isVeg,
-                        onChanged: (value) {
-                          setState(() {
-                            isVeg = value;
-                          });
-                        },
+                        onChanged: (value) => setState(() => isVeg = value),
                       ),
                     ],
                   ),
 
-                  SizedBox(height: 15),
-                  // is Available
+                  const SizedBox(height: 15),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: const [
                           Text(
                             "Available now",
                             style: TextStyle(
@@ -188,25 +204,20 @@ class _AddMenuFormState extends State<AddMenuForm> {
                           ),
                         ],
                       ),
-
                       Switch(
                         value: isAvailable,
-                        onChanged: (value) {
-                          setState(() {
-                            isAvailable = value;
-                          });
-                        },
+                        onChanged: (value) =>
+                            setState(() => isAvailable = value),
                       ),
                     ],
                   ),
 
-                  SizedBox(height: 15),
-
+                  const SizedBox(height: 15),
                   SizedBox(
                     height: 60,
+                    width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () => _handleSubmit(),
-
+                      onPressed: _handleSubmit,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: palette.brandGreen,
                         foregroundColor: Colors.white,
@@ -216,10 +227,13 @@ class _AddMenuFormState extends State<AddMenuForm> {
                           vertical: 12,
                         ),
                       ),
-                      child: const Text(
-                        'Save',
+                      child: Text(
+                        widget.isEditing ? 'Save changes' : 'Save',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 16, color: Colors.white),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
@@ -247,29 +261,56 @@ class _AddMenuFormState extends State<AddMenuForm> {
       ).showSnackBar(const SnackBar(content: Text('Enter a valid price')));
       return;
     }
-    if (selectedImage == null) {
+    // Photo required only when adding — editing keeps the existing photo
+    // unless the user explicitly picks a new one.
+    if (!widget.isEditing && selectedImage == null) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Please add a photo')));
       return;
     }
 
-    final item = MenuItemEntity(
-      name: _dishNameCon.text.trim(),
-      price: price,
-      isAvailable: isAvailable,
-      category: selectedCategory,
-      isVeg: isVeg,
-      description: _descriptionCon.text.trim(),
-    );
+    final restaurantId = FirebaseAuth.instance.currentUser!.uid;
 
-    context.read<MenuBloc>().add(
-      MenuItemAdded(
-        restaurantId: FirebaseAuth.instance.currentUser!.uid,
-        item: item,
-        photo: selectedImage,
-      ),
-    );
+    if (widget.isEditing) {
+      final updatedItem = MenuItemEntity(
+        id: widget.menuItem!.id,
+        name: _dishNameCon.text.trim(),
+        price: price,
+        isAvailable: isAvailable,
+        category: selectedCategory,
+        isVeg: isVeg,
+        description: _descriptionCon.text.trim(),
+        preparationTime: int.tryParse(_pretationTimeCon.text.trim()),
+        image: existingImageUrl,
+      );
+
+      context.read<MenuBloc>().add(
+        MenuItemUpdated(
+          restaurantId: restaurantId,
+          item: updatedItem,
+          photo: selectedImage,
+        ),
+      );
+    } else {
+      final newItem = MenuItemEntity(
+        name: _dishNameCon.text.trim(),
+        price: price,
+        isAvailable: isAvailable,
+        category: selectedCategory,
+        isVeg: isVeg,
+        description: _descriptionCon.text.trim(),
+        preparationTime: int.tryParse(_pretationTimeCon.text.trim()),
+      );
+
+      context.read<MenuBloc>().add(
+        MenuItemAdded(
+          restaurantId: restaurantId,
+          item: newItem,
+          photo: selectedImage,
+        ),
+      );
+    }
 
     Navigator.pop(context);
   }

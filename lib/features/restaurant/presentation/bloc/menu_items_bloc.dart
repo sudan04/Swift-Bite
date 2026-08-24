@@ -43,8 +43,12 @@ class MenuBloc extends Bloc<MenuEvent, MenuState> {
     await _menuSubscription?.cancel();
     _menuSubscription = watchMenuItems(event.restaurantId).listen((either) {
       either.fold(
-        (failure) => add(_MenuItemsUpdated(failure: failure)),
-        (items) => add(_MenuItemsUpdated(items: items)),
+        (failure) {
+          add(_MenuItemsUpdated(failure: failure));
+        },
+        (items) {
+          add(_MenuItemsUpdated(items: items));
+        },
       );
     });
   }
@@ -53,6 +57,7 @@ class MenuBloc extends Bloc<MenuEvent, MenuState> {
     if (event.failure != null) {
       emit(MenuError(event.failure!.message));
     } else {
+      print(event.items);
       emit(MenuLoaded(event.items!));
     }
   }

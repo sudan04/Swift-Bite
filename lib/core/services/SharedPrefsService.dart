@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPrefsService {
-  SharedPrefsService._(); // prevent instantiation
+  SharedPrefsService._();
 
   static late SharedPreferences _prefs;
 
@@ -18,14 +18,14 @@ class SharedPrefsService {
   static const _keyThemeMode = 'theme_mode';
   static const _keyHasRestaurantRegistered = 'has_restaurant_registered';
 
-  // ---------- Onboarding ----------
+  // Onboarding 
   static Future<void> setOnboardingCompleted() =>
       _prefs.setBool(_keyOnboardingCompleted, true);
 
   static bool get isOnboardingCompleted =>
       _prefs.getBool(_keyOnboardingCompleted) ?? false;
 
-  // ---------- Auth / session ----------
+  //  Auth 
   static Future<void> setLoggedIn({
     required String userId,
     required String role,
@@ -41,7 +41,7 @@ class SharedPrefsService {
     await _prefs.remove(_keyUserRole);
   }
 
-  // ---------- Restaurant Registration ----------
+  // Restaurant Registration
   static Future<void> setRestaurantRegistered(bool value) =>
       _prefs.setBool(_keyHasRestaurantRegistered, value);
 
@@ -57,12 +57,12 @@ class SharedPrefsService {
 
   static String? get userRole => _prefs.getString(_keyUserRole);
 
-  // ---------- Theme ----------
+  // Theme
   static Future<void> setThemeMode(String mode) =>
       _prefs.setString(_keyThemeMode, mode);
 
   static String? get themeMode => _prefs.getString(_keyThemeMode);
 
-  // ---------- Utility ----------
+  // Utility 
   static Future<void> clearAll() => _prefs.clear();
 }

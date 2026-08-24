@@ -84,11 +84,14 @@ class RestaurantMenuRemoteDataSourceImpl
 
   @override
   Stream<List<MenuItemModel>> watchMenuItems(String restaurantId) {
-    return _menuCollection(restaurantId).snapshots().map(
-      (snapshot) => snapshot.docs
-          .map((doc) => MenuItemModel.fromJson(doc.id, doc.data()))
-          .toList(),
-    );
+    print('🔥 Watching menu for restaurant: $restaurantId');
+    return _menuCollection(restaurantId).snapshots().map((snapshot) {
+      print('📦 Firestore snapshot received: ${snapshot.docs.length} docs');
+      return snapshot.docs.map((doc) {
+        print('📄 Document ID: ${doc.id}');
+        return MenuItemModel.fromJson(doc.id, doc.data());
+      }).toList();
+    });
   }
 
   @override

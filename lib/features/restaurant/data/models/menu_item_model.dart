@@ -9,17 +9,21 @@ class MenuItemModel extends MenuItemEntity {
     required super.isAvailable,
     required super.isVeg,
     required super.price,
+    super.description,
+    super.preparationTime,
   });
 
   factory MenuItemModel.fromJson(String id, Map<String, dynamic> json) {
     return MenuItemModel(
       id: id,
       name: json['name'] as String,
-      image: json['image'] as String,
+      image: json['image'] as String?,
       category: json['category'] as String,
       isAvailable: json['isAvailable'] as bool? ?? true,
       isVeg: json['isVeg'] as bool? ?? false,
       price: (json['price'] as num).toDouble(),
+      preparationTime: (json['preparation_time'] as num?)?.toInt(),
+      description: json['description'] as String?,
     );
   }
 
@@ -31,6 +35,8 @@ class MenuItemModel extends MenuItemEntity {
       'isAvailable': isAvailable,
       'isVeg': isVeg,
       'price': price,
+      'description': description,
+      'preparation_time': preparationTime,
     };
   }
 

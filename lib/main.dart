@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:swift_bite/core/common/cubit/app_user_cubit.dart';
-import 'package:swift_bite/core/di/injection.dart';
+import 'package:swift_bite/core/di/di_imports.dart';
 import 'package:swift_bite/core/services/SharedPrefsService.dart';
 import 'package:swift_bite/core/theme/app_theme.dart';
 import 'package:swift_bite/core/theme/cubit/theme_cubit.dart';
 import 'package:swift_bite/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:swift_bite/features/restaurant/presentation/bloc/menu_items_bloc.dart';
+import 'package:swift_bite/features/restaurant/presentation/bloc/restaurant_profile_bloc.dart';
 import 'package:swift_bite/splash_screen.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/bloc/restaurant_registration_bloc.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/cubit/restaurant_registration_form_cubit.dart';
@@ -32,6 +33,7 @@ void main() async {
           create: (_) => serviceLocator<RestaurantRegistrationSubmitBloc>(),
         ),
         BlocProvider(create: (_) => serviceLocator<MenuBloc>()),
+        BlocProvider(create: (_) => serviceLocator<RestaurantProfileBloc>()),
       ],
       child: SwiftBiteApp(),
     ),

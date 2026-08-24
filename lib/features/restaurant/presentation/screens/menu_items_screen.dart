@@ -59,7 +59,7 @@ class _MenuItemsState extends State<MenuItemsScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const AddMenuForm(),
+                            builder: (context) => AddMenuForm(),
                           ),
                         );
                       },
@@ -97,7 +97,12 @@ class _MenuItemsState extends State<MenuItemsScreen> {
                     }
                   },
                   builder: (context, state) {
-                    if (state is MenuLoading || state is MenuInitial) {
+                    if (state is MenuInitial) {
+                      return const Center(
+                        child: Text('STILL INITIAL — event never processed'),
+                      );
+                    }
+                    if (state is MenuLoading) {
                       return const Center(child: CircularProgressIndicator());
                     }
 
@@ -149,8 +154,13 @@ class _MenuItemsState extends State<MenuItemsScreen> {
                                   );
                                 },
                                 onEdit: () {
-                                  // TODO: navigate to an edit form, similar to AddMenuForm,
-                                  // pre-filled with `item`, dispatching MenuItemUpdated on save
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          AddMenuForm(menuItem: item),
+                                    ),
+                                  );
                                 },
                               ),
                               const SizedBox(height: 10),
