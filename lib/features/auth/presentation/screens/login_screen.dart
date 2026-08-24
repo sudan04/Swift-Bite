@@ -12,7 +12,7 @@ import 'package:swift_bite/features/auth/presentation/screens/signup_screen.dart
 import 'package:swift_bite/features/auth/presentation/widgets/auth_button.dart';
 import 'package:swift_bite/features/auth/presentation/widgets/auth_field.dart';
 import 'package:swift_bite/features/auth/presentation/widgets/google_sign_in_button.dart';
-import 'package:swift_bite/features/customer/dashboard/screens/customer_dashboard.dart';
+import 'package:swift_bite/features/customer/presentation/screens/customer_bottom_nav_screen.dart';
 import 'package:swift_bite/features/restaurant/presentation/screens/restaurant_bottom_nav_screen.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/screens/restaurant_registratrion_screen.dart';
 
@@ -247,7 +247,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } else if (role == "customer") {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const CustomerDashboard()),
+        MaterialPageRoute(builder: (_) => const CustomerBottomNavScreen()),
       );
     } else {
       showSnackbar(context, "Invalid user role");

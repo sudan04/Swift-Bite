@@ -10,7 +10,7 @@ import 'package:swift_bite/features/auth/presentation/screens/login_screen.dart'
 import 'package:swift_bite/features/auth/presentation/widgets/auth_button.dart';
 import 'package:swift_bite/features/auth/presentation/widgets/auth_field.dart';
 import 'package:swift_bite/features/auth/presentation/widgets/role_picker.dart';
-import 'package:swift_bite/features/customer/dashboard/screens/customer_dashboard.dart';
+import 'package:swift_bite/features/customer/presentation/screens/customer_bottom_nav_screen.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/screens/restaurant_registratrion_screen.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -128,7 +128,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             MaterialPageRoute(
                               builder: (context) =>
                                   state.user.role == "customer"
-                                  ? CustomerDashboard()
+                                  ? CustomerBottomNavScreen()
                                   : RestaurantRegistrationScreen(),
                             ),
                           );

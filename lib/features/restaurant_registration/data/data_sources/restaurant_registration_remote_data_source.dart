@@ -46,6 +46,7 @@ class RestaurantRegistrationDataSourceImpl
   @override
   Future<void> registerRestaurant(RestaurantModel restaurant) async {
     try {
+      print(restaurant.toString());
       await firestore
           .collection(FirebaseCollections.restaurantCollection)
           .doc(restaurant.id)

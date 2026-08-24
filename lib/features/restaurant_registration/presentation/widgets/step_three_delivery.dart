@@ -131,19 +131,22 @@ class StepThreeDelivery extends StatelessWidget {
                           builder: (context, isValid) {
                             return ElevatedButton(
                               onPressed: isValid
-                                  ? () => context
-                                        .read<
-                                          RestaurantRegistrationSubmitBloc
-                                        >()
-                                        .add(
-                                          RestaurantRegistrationSubmitted(
-                                            userId: FirebaseAuth
-                                                .instance
-                                                .currentUser!
-                                                .uid,
-                                            formState: state,
-                                          ),
-                                        )
+                                  ? () {
+                                      print("Is Valid?: $isValid");
+                                      context
+                                          .read<
+                                            RestaurantRegistrationSubmitBloc
+                                          >()
+                                          .add(
+                                            RestaurantRegistrationSubmitted(
+                                              userId: FirebaseAuth
+                                                  .instance
+                                                  .currentUser!
+                                                  .uid,
+                                              formState: formState,
+                                            ),
+                                          );
+                                    }
                                   : null,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.green,

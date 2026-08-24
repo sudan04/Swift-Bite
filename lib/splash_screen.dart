@@ -7,7 +7,7 @@ import 'package:swift_bite/core/theme/app_palette.dart';
 import 'package:swift_bite/features/auth/presentation/screens/login_screen.dart';
 import 'package:swift_bite/features/auth/presentation/screens/onboarding_screens.dart';
 import 'package:swift_bite/features/auth/presentation/widgets/progress_line.dart';
-import 'package:swift_bite/features/customer/dashboard/screens/customer_dashboard.dart';
+import 'package:swift_bite/features/customer/presentation/screens/customer_bottom_nav_screen.dart';
 import 'package:swift_bite/features/restaurant/presentation/screens/restaurant_bottom_nav_screen.dart';
 import 'package:swift_bite/features/restaurant_registration/presentation/screens/restaurant_registratrion_screen.dart';
 
@@ -50,7 +50,7 @@ class _SplashScreenState extends State<SplashScreen> {
       return;
     }
 
-    _navigate(const CustomerDashboard());
+    _navigate(const CustomerBottomNavScreen());
   }
 
   void _navigate(Widget screen) {

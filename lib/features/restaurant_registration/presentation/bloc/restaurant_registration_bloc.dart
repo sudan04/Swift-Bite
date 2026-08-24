@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:swift_bite/core/services/SharedPrefsService.dart';
 import 'package:swift_bite/features/restaurant_registration/data/models/restaurant_model.dart';
 import 'package:swift_bite/features/restaurant_registration/domain/usecases/register_restaurant.dart';
 
@@ -22,6 +23,7 @@ class RestaurantRegistrationSubmitBloc
     RestaurantRegistrationSubmitted event,
     Emitter<RestaurantRegistrationSubmitState> emit,
   ) async {
+    print("restaurant submitted");
     emit(const RestaurantRegistrationSubmitLoading());
 
     final restaurant = RestaurantModel.fromFormState(
@@ -38,7 +40,10 @@ class RestaurantRegistrationSubmitBloc
 
     result.fold(
       (failure) => emit(RestaurantRegistrationSubmitFailure(failure.message)),
-      (_) => emit(const RestaurantRegistrationSubmitSuccess()),
+      (_) {
+        SharedPrefsService.setRestaurantRegistered(true);
+        emit(const RestaurantRegistrationSubmitSuccess());
+      },
     );
   }
 }

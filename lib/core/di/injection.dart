@@ -31,6 +31,7 @@ Future<void> initDependencies() async {
   _initRestaurantRegistration();
   _initMenu();
   _initRestaurantProfile();
+  _initCustomerHome();
 }
 
 void _initAuth() {
@@ -146,5 +147,21 @@ void _initRestaurantProfile() {
     )
     ..registerFactory<RestaurantProfileBloc>(
       () => RestaurantProfileBloc(getRestaurantProfile: serviceLocator()),
+    );
+}
+
+void _initCustomerHome() {
+  serviceLocator
+    ..registerLazySingleton<CustomerRestaurantRemoteDataSource>(
+      () => CustomerRestaurantRemoteDataSourceImpl(firestore: serviceLocator()),
+    )
+    ..registerLazySingleton<CustomerRestaurantRepository>(
+      () => CustomerRestaurantRepositoryImpl(dataSource: serviceLocator()),
+    )
+    ..registerLazySingleton<GetAllRestaurantsUseCase>(
+      () => GetAllRestaurantsUseCase(serviceLocator()),
+    )
+    ..registerFactory<CustomerHomeBloc>(
+      () => CustomerHomeBloc(getAllRestaurants: serviceLocator()),
     );
 }
