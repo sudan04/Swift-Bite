@@ -1,4 +1,4 @@
-import 'package:swift_bite/features/customer/domain/entities/customer_restaurant_entity.dart';
+import 'package:swift_bite/features/customer/home/domain/entities/customer_restaurant_entity.dart';
 
 class CustomerRestaurantModel extends CustomerRestaurantEntity {
   const CustomerRestaurantModel({

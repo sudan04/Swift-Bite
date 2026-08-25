@@ -1,9 +1,9 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:swift_bite/core/error/exceptions/server_exception.dart';
 import 'package:swift_bite/core/error/failure.dart';
-import 'package:swift_bite/features/customer/data/data_sources/customer_restaurant_remote_data_source.dart';
-import 'package:swift_bite/features/customer/domain/entities/customer_restaurant_entity.dart';
-import 'package:swift_bite/features/customer/domain/repository/customer_restaurant_repository.dart';
+import 'package:swift_bite/features/customer/home/data/data_sources/customer_restaurant_remote_data_source.dart';
+import 'package:swift_bite/features/customer/home/domain/entities/customer_restaurant_entity.dart';
+import 'package:swift_bite/features/customer/home/domain/repository/customer_restaurant_repository.dart';
 
 class CustomerRestaurantRepositoryImpl implements CustomerRestaurantRepository {
   final CustomerRestaurantRemoteDataSource dataSource;

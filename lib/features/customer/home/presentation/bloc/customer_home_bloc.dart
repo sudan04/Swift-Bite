@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:swift_bite/features/customer/domain/entities/customer_restaurant_entity.dart';
-import 'package:swift_bite/features/customer/domain/usecases/get_all_restaurants_usecase.dart';
+import 'package:swift_bite/features/customer/home/domain/entities/customer_restaurant_entity.dart';
+import 'package:swift_bite/features/customer/home/domain/usecases/get_all_restaurants_usecase.dart';
 
 part 'customer_home_event.dart';
 part 'customer_home_state.dart';

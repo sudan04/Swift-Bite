@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:swift_bite/features/customer/domain/entities/customer_restaurant_entity.dart';
-import 'package:swift_bite/features/customer/presentation/bloc/customer_home_bloc.dart';
-import 'package:swift_bite/features/customer/presentation/widgets/restaurant_card.dart';
+import 'package:swift_bite/features/customer/home/domain/entities/customer_restaurant_entity.dart';
+import 'package:swift_bite/features/customer/home/presentation/bloc/customer_home_bloc.dart';
+import 'package:swift_bite/features/customer/home/presentation/widgets/restaurant_card.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});

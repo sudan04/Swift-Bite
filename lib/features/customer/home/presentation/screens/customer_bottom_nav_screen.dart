@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';
-import 'package:swift_bite/features/customer/presentation/screens/customer_home_screen.dart';
-import 'package:swift_bite/features/customer/presentation/screens/customer_profile_screen.dart';
-import 'package:swift_bite/features/customer/presentation/screens/explore_screen.dart';
-import 'package:swift_bite/features/customer/presentation/screens/my_orders_screen.dart';
+import 'package:swift_bite/features/customer/home/presentation/screens/customer_home_screen.dart';
+import 'package:swift_bite/features/customer/home/presentation/screens/customer_profile_screen.dart';
+import 'package:swift_bite/features/customer/home/presentation/screens/explore_screen.dart';
+import 'package:swift_bite/features/customer/home/presentation/screens/my_orders_screen.dart';
 
 class CustomerBottomNavScreen extends StatefulWidget {
   const CustomerBottomNavScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:swift_bite/core/error/exceptions/server_exception.dart';
-import 'package:swift_bite/features/customer/data/model/customer_restaurant_model.dart';
+import 'package:swift_bite/features/customer/home/data/model/customer_restaurant_model.dart';
 
 abstract class CustomerRestaurantRemoteDataSource {
   Future<List<CustomerRestaurantModel>> getAllRestaurants();
