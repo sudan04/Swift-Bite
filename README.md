@@ -2,17 +2,18 @@
 
 Flutter food delivery app with role-based restaurant, customer, flows — built with Clean Architecture, BLoC, and Firebase.
 
-## Getting Started
+## Features
+### Customer
+- Email/password and Google Sign-In
+- Role-based onboarding (role picker for new users)
+- Browse restaurants and menus
+- Light/dark theme with persisted preference
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)<!DOCTYPE html>
-
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Restaurant
+- 3-step registration flow:
+  1. **Basic info**: photo, name, cuisine type, description, phone
+  2. **Location & hours**: map pin, address, delivery radius, opening/closing time, minimum order
+  3. **Delivery setup**: delivery fee, average prep time, payment methods, payout details
+- Restaurant photo upload via Cloudinary
+- Menu and order management *(in progress)*
 
