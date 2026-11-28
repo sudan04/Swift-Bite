@@ -8,6 +8,17 @@ import 'package:swift_bite/core/theme/cubit/theme_cubit.dart';
 import 'package:swift_bite/core/theme/widgets/theme_mode_setting_tile.dart';
 
 void main() {
+  test('a fresh install starts in light mode', () async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPrefsService.init();
+    final themeCubit = ThemeCubit();
+    addTearDown(themeCubit.close);
+
+    await themeCubit.loadSavedTheme();
+
+    expect(themeCubit.state, ThemeMode.light);
+  });
+
   testWidgets('dark mode setting updates and persists the theme', (
     tester,
   ) async {

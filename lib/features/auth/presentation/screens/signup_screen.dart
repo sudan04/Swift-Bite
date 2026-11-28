@@ -57,14 +57,14 @@ class _SignupScreenState extends State<SignupScreen> {
                         "Create Account",
                         style: TextStyle(
                           color: p.brandOrange,
-                          fontSize: 36,
+                          fontSize: 32,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
 
                       Text(
                         "Create your customer account",
-                        style: TextStyle(color: p.textSecondary, fontSize: 20),
+                        style: TextStyle(color: p.textSecondary, fontSize: 16),
                       ),
 
                       SizedBox(height: 20),
@@ -142,7 +142,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                 TextSpan(
                                   text: "Don't have an account?",
                                   style: TextStyle(
-                                    fontSize: 20,
+                                    fontSize: 14,
                                     color: p.textSecondary,
                                   ),
                                 ),
@@ -150,7 +150,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                   text: ' Sign in',
 
                                   style: TextStyle(
-                                    fontSize: 20,
+                                    fontSize: 14,
                                     color: p.brandOrange,
                                     fontWeight: FontWeight.bold,
                                   ),

@@ -88,7 +88,7 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
                   Text(
                     'Recent Orders',
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       color: palette.textSecondary,
                       fontWeight: FontWeight.bold,
                     ),

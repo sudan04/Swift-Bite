@@ -75,7 +75,7 @@ class _AddMenuFormState extends State<AddMenuForm> {
       appBar: AppBar(
         title: Text(
           widget.isEditing ? "Edit menu item" : "Add menu item",
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
@@ -126,7 +126,7 @@ class _AddMenuFormState extends State<AddMenuForm> {
                     FieldLabel("Category*"),
                     Container(
                       width: double.infinity,
-                      height: 60,
+                      height: 48,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 6,
@@ -142,7 +142,7 @@ class _AddMenuFormState extends State<AddMenuForm> {
                           isDense: true,
                           style: TextStyle(
                             color: palette.textPrimary,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                           items: categories
                               .map(
@@ -171,14 +171,14 @@ class _AddMenuFormState extends State<AddMenuForm> {
                             Text(
                               "Vegetarian",
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             Text(
                               "Mark if dish is veg",
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 14,
                                 color: palette.textSecondary,
                               ),
                             ),
@@ -201,14 +201,14 @@ class _AddMenuFormState extends State<AddMenuForm> {
                             Text(
                               "Available now",
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             Text(
                               "Show to customers",
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 14,
                                 color: palette.textSecondary,
                               ),
                             ),
@@ -224,7 +224,7 @@ class _AddMenuFormState extends State<AddMenuForm> {
 
                     const SizedBox(height: 15),
                     SizedBox(
-                      height: 60,
+                      height: 48,
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: _handleSubmit,

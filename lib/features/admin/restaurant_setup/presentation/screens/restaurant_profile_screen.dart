@@ -109,7 +109,7 @@ class _ProfileContent extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             profile.name,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
           Text(
@@ -187,7 +187,7 @@ class _ProfileContent extends StatelessWidget {
                   icon: Icon(Icons.logout, color: palette.brandRed),
                   label: Text(
                     'Log out',
-                    style: TextStyle(color: palette.brandRed, fontSize: 18),
+                    style: TextStyle(color: palette.brandRed, fontSize: 16),
                   ),
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(

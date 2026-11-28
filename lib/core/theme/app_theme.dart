@@ -74,9 +74,9 @@ class AppTheme {
 
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
-          vertical: 20,
+          vertical: 16,
         ),
-        hintStyle: TextStyle(color: p.textMuted, fontSize: 19),
+        hintStyle: TextStyle(color: p.textMuted, fontSize: 14),
 
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -94,7 +94,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: p.brandRed, width: 1),
         ),
-        errorStyle: TextStyle(fontSize: 16),
+        errorStyle: TextStyle(fontSize: 12),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -132,15 +132,15 @@ class AppTheme {
         type: BottomNavigationBarType.fixed,
         elevation: 0,
         selectedLabelStyle: const TextStyle(
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
-        unselectedLabelStyle: const TextStyle(fontSize: 10),
+        unselectedLabelStyle: const TextStyle(fontSize: 12),
       ),
 
       chipTheme: ChipThemeData(
         backgroundColor: p.surface1,
-        labelStyle: TextStyle(color: p.textSecondary, fontSize: 10),
+        labelStyle: TextStyle(color: p.textSecondary, fontSize: 12),
         side: BorderSide(color: p.border, width: 0.5),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         shape: const StadiumBorder(),
@@ -151,10 +151,15 @@ class AppTheme {
       textTheme: TextTheme(
         displayLarge: AppTextStyles.h1(p),
         headlineMedium: AppTextStyles.h2(p),
+        headlineSmall: AppTextStyles.h1(p),
         titleLarge: AppTextStyles.h3(p),
+        titleMedium: AppTextStyles.h3(p),
+        titleSmall: AppTextStyles.label(p),
         bodyLarge: AppTextStyles.bodyLarge(p),
         bodyMedium: AppTextStyles.body(p),
         bodySmall: AppTextStyles.bodySmall(p),
+        labelLarge: AppTextStyles.button(p),
+        labelMedium: AppTextStyles.label(p),
         labelSmall: AppTextStyles.caption(p),
       ),
 
@@ -162,7 +167,7 @@ class AppTheme {
         backgroundColor: p.surface2,
         contentTextStyle: AppTextStyles.body(
           p,
-        ).copyWith(color: p.textPrimary, fontSize: 18),
+        ).copyWith(color: p.textPrimary, fontSize: 14),
         actionTextColor: p.brandOrange,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

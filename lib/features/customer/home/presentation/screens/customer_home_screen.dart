@@ -206,7 +206,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     Text(
                       profile?.name ?? 'Restaurant',
                       style: const TextStyle(
-                        fontSize: 17,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -240,7 +240,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   'Open now',
                   style: TextStyle(
                     color: palette.brandGreenDark,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -344,7 +344,7 @@ class _CustomerMenuItemCard extends StatelessWidget {
                     Text(
                       item.name,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -355,7 +355,7 @@ class _CustomerMenuItemCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: palette.textSecondary,
                         ),
                       ),

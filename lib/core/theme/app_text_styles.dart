@@ -24,55 +24,55 @@ class AppTextStyles {
   );
 
   static TextStyle h3(AppPalette p) => TextStyle(
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: FontWeight.w600,
     color: p.textPrimary,
     height: 1.3,
   );
 
   static TextStyle bodyLarge(AppPalette p) => TextStyle(
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: FontWeight.w400,
     color: p.textPrimary,
     height: 1.5,
   );
 
   static TextStyle body(AppPalette p) => TextStyle(
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: FontWeight.w400,
     color: p.textPrimary,
     height: 1.5,
   );
 
   static TextStyle bodySmall(AppPalette p) => TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
     color: p.textSecondary,
     height: 1.45,
   );
 
   static TextStyle caption(AppPalette p) => TextStyle(
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
     color: p.textMuted,
     height: 1.4,
   );
 
   static TextStyle button(AppPalette p) => TextStyle(
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
     color: const Color(0xFF1E293B),
     letterSpacing: 0.2,
   );
 
   static TextStyle price(AppPalette p, {Color? color}) => TextStyle(
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: FontWeight.w700,
     color: color ?? p.brandOrange,
   );
 
   static TextStyle label(AppPalette p) => TextStyle(
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: FontWeight.w600,
     color: p.textSecondary,
     letterSpacing: 0.3,

@@ -49,7 +49,7 @@ class RestaurantCard extends StatelessWidget {
                   Text(
                     restaurant.name,
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -57,7 +57,7 @@ class RestaurantCard extends StatelessWidget {
                   Text(
                     restaurant.cuisineType,
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: 14,
                       color: palette.textSecondary,
                     ),
                   ),

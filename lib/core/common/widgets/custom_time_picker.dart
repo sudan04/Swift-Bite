@@ -22,7 +22,7 @@ class CustomTimePicker extends StatelessWidget {
         Text(
           labelText,
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.w600,
             color: selectedTime != null
                 ? palette.textPrimary
@@ -61,7 +61,7 @@ class CustomTimePicker extends StatelessWidget {
                       ? selectedTime!.format(context)
                       : "Select $labelText",
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 14,
                     color: selectedTime != null
                         ? palette.textPrimary
                         : palette.textSecondary,

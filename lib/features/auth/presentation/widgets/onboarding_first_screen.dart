@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:swift_bite/core/theme/app_palette.dart';
 
 class OnboardingFirstScreen extends StatelessWidget {
@@ -7,59 +6,60 @@ class OnboardingFirstScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = AppPalette.of(context);
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            Lottie.asset(
-              "assets/lotties/food_courier.json",
-              height: (MediaQuery.sizeOf(context).height * 0.3).clamp(170, 250),
-            ),
+    final palette = AppPalette.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final imageHeight = (constraints.maxHeight * 0.42)
+            .clamp(170.0, 260.0)
+            .toDouble();
+        final imageWidth = (MediaQuery.sizeOf(context).width * 0.78)
+            .clamp(220.0, 360.0)
+            .toDouble();
 
-            SizedBox(height: 15),
-
-            Container(
-              width: (MediaQuery.widthOf(context) * 0.5).clamp(200, 320),
-              height: 30,
-              decoration: BoxDecoration(
-                color: p.brandOrange,
-                borderRadius: BorderRadius.circular(17),
-              ),
-              child: Center(
-                child: Text(
-                  "Delivered in 30 min",
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(0xFF1E293B),
-                    fontSize: 16,
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/auth/onboarding_delivery.png',
+                    width: imageWidth,
+                    height: imageHeight,
+                    fit: BoxFit.contain,
                   ),
-                ),
+                  const SizedBox(height: 24),
+                  Text(
+                    'Fast delivery to your door',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: palette.textPrimary,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      height: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    child: Text(
+                      'Order from your favourite local restaurants and get food delivered in minutes, right here in Kathmandu.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: palette.textSecondary,
+                        fontSize: 16,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-
-            SizedBox(height: 30),
-
-            Text(
-              "Fast delivery to your door",
-              style: TextStyle(
-                color: p.textPrimary,
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            SizedBox(height: 20),
-
-            Text(
-              "Order from your favourite local restaurants and get food delivered in minutes, right here in Kathmandu.",
-              style: TextStyle(color: p.textSecondary, fontSize: 20),
-              softWrap: true,
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

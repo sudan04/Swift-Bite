@@ -69,7 +69,7 @@ class StepThreeDelivery extends StatelessWidget {
 
               const Text(
                 'Payment methods accepted',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
               ),
 
               const SizedBox(height: 8),
@@ -113,7 +113,7 @@ class StepThreeDelivery extends StatelessWidget {
                         onPressed: cubit.previousStep,
                         child: const Text(
                           '← Back',
-                          style: TextStyle(fontSize: 18),
+                          style: TextStyle(fontSize: 14),
                         ),
                       ),
                     ),
@@ -154,7 +154,7 @@ class StepThreeDelivery extends StatelessWidget {
                               ),
                               child: const Text(
                                 'Save restaurant',
-                                style: TextStyle(fontSize: 18),
+                                style: TextStyle(fontSize: 14),
                               ),
                             );
                           },

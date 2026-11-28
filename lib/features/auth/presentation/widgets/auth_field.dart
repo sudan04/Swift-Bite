@@ -28,7 +28,7 @@ class AuthField extends StatelessWidget {
         Text(
           labelText,
           style: TextStyle(
-            fontSize: 20,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
             color: palette.textSecondary,
           ),
@@ -40,11 +40,11 @@ class AuthField extends StatelessWidget {
           decoration: InputDecoration(
             hint: Text(
               hintText,
-              style: TextStyle(fontSize: 18, color: palette.textMuted),
+              style: TextStyle(fontSize: 14, color: palette.textMuted),
             ),
           ),
           keyboardType: textInputType ?? TextInputType.text,
-          style: TextStyle(fontSize: 18),
+          style: TextStyle(fontSize: 16),
         ),
       ],
     );

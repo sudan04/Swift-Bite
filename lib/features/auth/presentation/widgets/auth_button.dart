@@ -20,7 +20,7 @@ class AuthButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 65,
+        height: 52,
         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 20),
         decoration: BoxDecoration(
           color: p.brandOrange,
@@ -37,7 +37,7 @@ class AuthButton extends StatelessWidget {
                 title,
                 style: TextStyle(
                   color: const Color(0xFF1E293B),
-                  fontSize: 20,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
               ),

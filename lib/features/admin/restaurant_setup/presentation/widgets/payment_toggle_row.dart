@@ -20,7 +20,7 @@ class PaymentToggleRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: const TextStyle(fontSize: 16))),
+          Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
           Switch(
             value: value,
             onChanged: onChanged,

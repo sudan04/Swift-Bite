@@ -27,7 +27,7 @@ class ResRegisterTextField extends StatelessWidget {
       keyboardType: textInputType,
       decoration: InputDecoration(hintText: hintText),
       maxLines: maxLines,
-      style: TextStyle(fontSize: 18),
+      style: TextStyle(fontSize: 16),
     );
   }
 }

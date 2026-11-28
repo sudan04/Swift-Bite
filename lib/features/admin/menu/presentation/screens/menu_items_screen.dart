@@ -52,7 +52,7 @@ class _MenuItemsState extends State<MenuItemsScreen> {
                     Text(
                       'Menu',
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: 22,
                         color: palette.textPrimary,
                         fontWeight: FontWeight.bold,
                       ),
@@ -81,7 +81,7 @@ class _MenuItemsState extends State<MenuItemsScreen> {
                         ),
                         child: const Text(
                           '+ Add item',
-                          style: TextStyle(fontSize: 16),
+                          style: TextStyle(fontSize: 14),
                         ),
                       ),
                     ),
@@ -139,7 +139,7 @@ class _MenuItemsState extends State<MenuItemsScreen> {
                                 child: Text(
                                   category.toUpperCase(),
                                   style: TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 0.5,
                                     color: palette.textSecondary,

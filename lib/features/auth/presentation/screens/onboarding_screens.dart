@@ -18,117 +18,119 @@ class OnboardingScreens extends StatefulWidget {
 }
 
 class _OnboardingScreensState extends State<OnboardingScreens> {
-  int pageNo = 1;
+  int pageNo = 0;
   final _controller = PageController();
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _finishOnboarding() async {
+    await SharedPrefsService.setOnboardingCompleted();
+    if (!mounted) return;
+
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => const LoginScreen()));
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final appPallete = AppPalette.of(context);
+    final palette = AppPalette.of(context);
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  onPressed: () {
-                    _controller.jumpToPage(2);
-                  },
-                  child: Text(
-                    "Skip",
-                    style: TextStyle(
-                      color: appPallete.textSecondary,
-                      fontSize: 20,
-                    ),
-                  ),
+            SizedBox(
+              height: 48,
+              child: ResponsiveContent(
+                maxWidth: 700,
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: pageNo < 2
+                      ? TextButton(
+                          onPressed: _finishOnboarding,
+                          child: Text(
+                            'Skip',
+                            style: TextStyle(
+                              color: palette.textSecondary,
+                              fontSize: 16,
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                 ),
-              ],
+              ),
             ),
             Expanded(
               child: ResponsiveContent(
                 maxWidth: 700,
-                child: Container(
-                  margin: EdgeInsets.symmetric(vertical: 30, horizontal: 12),
-                  padding: EdgeInsets.all(12),
-                  child: PageView(
-                    onPageChanged: (index) {
-                      setState(() {
-                        pageNo = index;
-                      });
-                    },
-                    controller: _controller,
-                    children: [
-                      OnboardingFirstScreen(),
-                      OnboardingSecondScreen(),
-                      OnboardingThirdScreen(),
-                    ],
-                  ),
+                child: PageView(
+                  onPageChanged: (index) => setState(() => pageNo = index),
+                  controller: _controller,
+                  children: const [
+                    OnboardingFirstScreen(),
+                    OnboardingSecondScreen(),
+                    OnboardingThirdScreen(),
+                  ],
+                ),
+              ),
+            ),
+            ResponsiveContent(
+              maxWidth: 700,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(30, 12, 30, 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: SmoothPageIndicator(
+                        controller: _controller,
+                        count: 3,
+                        effect: ExpandingDotsEffect(
+                          dotHeight: 8,
+                          dotWidth: 8,
+                          spacing: 8,
+                          expansionFactor: 3,
+                          dotColor: palette.brandOrangeMid,
+                          activeDotColor: palette.brandOrange,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    Row(
+                      children: [
+                        if (pageNo > 0) ...[
+                          OnboardingBackButton(
+                            onTap: () => _controller.previousPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                        ],
+                        if (pageNo == 2)
+                          OnboardingNextButton(
+                            isGetStartedButton: true,
+                            onTap: _finishOnboarding,
+                          )
+                        else
+                          OnboardingNextButton(
+                            onTap: () => _controller.nextPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
           ],
-        ),
-      ),
-      bottomSheet: SafeArea(
-        top: false,
-        child: ResponsiveContent(
-          maxWidth: 700,
-          child: SizedBox(
-            height: 150,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 30),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SmoothPageIndicator(
-                    controller: _controller,
-                    count: 3,
-                    effect: JumpingDotEffect(
-                      dotHeight: 20,
-                      dotWidth: 20,
-                      dotColor: appPallete.brandOrangeMid,
-                      activeDotColor: appPallete.brandOrange,
-                      verticalOffset: 10,
-                    ),
-                  ),
-
-                  SizedBox(height: 25),
-                  Row(
-                    children: [
-                      if (pageNo != 0) ...[
-                        OnboardingBackButton(
-                          onTap: () => _controller.previousPage(
-                            duration: Duration(milliseconds: 300),
-                            curve: Curves.easeIn,
-                          ),
-                        ),
-                        SizedBox(width: 20),
-                      ],
-                      pageNo == 2
-                          ? OnboardingNextButton(
-                              isGetStartedButton: true,
-                              onTap: () async {
-                                SharedPrefsService.setOnboardingCompleted();
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute(
-                                    builder: (context) => LoginScreen(),
-                                  ),
-                                );
-                              },
-                            )
-                          : OnboardingNextButton(
-                              onTap: () => _controller.nextPage(
-                                duration: Duration(milliseconds: 300),
-                                curve: Curves.easeIn,
-                              ),
-                            ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
         ),
       ),
     );

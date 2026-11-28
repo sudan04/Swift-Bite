@@ -74,29 +74,29 @@ class _SplashScreenState extends State<SplashScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                height: 150,
-                width: 150,
+                height: 120,
+                width: 120,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(35),
                 ),
                 child: Image.asset("assets/images/core/swift_bite_logo.png"),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               Text(
                 AppStrings.appName,
                 style: const TextStyle(
                   color: Color(0xFF1E293B),
-                  fontSize: 36,
+                  fontSize: 32,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 15),
+              const SizedBox(height: 12),
               const Text(
                 "Food delivered fast",
-                style: TextStyle(color: Color(0xFF1E293B), fontSize: 20),
+                style: TextStyle(color: Color(0xFF1E293B), fontSize: 16),
               ),
-              const SizedBox(height: 80),
+              const SizedBox(height: 40),
               const ProgressLine(),
             ],
           ),

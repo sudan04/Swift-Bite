@@ -30,7 +30,7 @@ class RestaurantDashboardHeader extends StatelessWidget {
             'Restaurant dashboard',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.75),
-              fontSize: 17,
+              fontSize: 14,
             ),
           ),
 
@@ -41,7 +41,7 @@ class RestaurantDashboardHeader extends StatelessWidget {
             title,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -76,7 +76,7 @@ class RestaurantDashboardHeader extends StatelessWidget {
                   'Open for orders',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 14,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

@@ -39,7 +39,7 @@ class _DeliveryStaffScreenState extends State<DeliveryStaffScreen> {
                     const Text(
                       'Delivery staff',
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -148,7 +148,9 @@ class _DeliveryStaffScreenState extends State<DeliveryStaffScreen> {
             return AlertDialog(
               title: Text(member == null ? 'Add delivery staff' : 'Edit staff'),
               content: SizedBox(
-                width: 420,
+                width: (MediaQuery.sizeOf(context).width - 64)
+                    .clamp(0.0, 420.0)
+                    .toDouble(),
                 child: Form(
                   key: formKey,
                   child: SingleChildScrollView(

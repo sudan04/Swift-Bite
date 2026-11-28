@@ -56,7 +56,7 @@ class StepTwoLocation extends StatelessWidget {
                   ),
                   child: Text(
                     'Tap to reposition pin',
-                    style: const TextStyle(color: Colors.white, fontSize: 11),
+                    style: const TextStyle(color: Colors.white, fontSize: 12),
                   ),
                 ),
               ),
@@ -105,7 +105,7 @@ class StepTwoLocation extends StatelessWidget {
               ),
               const Padding(
                 padding: EdgeInsets.only(right: 8, left: 8, top: 28),
-                child: Text('to', style: TextStyle(fontSize: 16)),
+                child: Text('to', style: TextStyle(fontSize: 14)),
               ),
               Expanded(
                 child: CustomTimePicker(
@@ -143,7 +143,7 @@ class StepTwoLocation extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: cubit.previousStep,
-                    child: const Text('← Back', style: TextStyle(fontSize: 18)),
+                    child: const Text('← Back', style: TextStyle(fontSize: 14)),
                   ),
                 ),
 
@@ -167,7 +167,7 @@ class StepTwoLocation extends StatelessWidget {
                           ),
                           child: const Text(
                             'Next →',
-                            style: TextStyle(fontSize: 18),
+                            style: TextStyle(fontSize: 14),
                           ),
                         );
                       },

@@ -69,7 +69,7 @@ class IncomingOrderCard extends StatelessWidget {
                           'NEW',
                           style: TextStyle(
                             color: onAccentColor,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -83,7 +83,7 @@ class IncomingOrderCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          fontSize: 15,
+                          fontSize: 16,
                           color: accentColor,
                         ),
                       ),
@@ -105,7 +105,7 @@ class IncomingOrderCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${OrderStatus.labelFor(order.status)} · ${_itemsSummary()}',
-            style: TextStyle(fontSize: 13, color: palette.textPrimary),
+            style: TextStyle(fontSize: 14, color: palette.textPrimary),
           ),
           const SizedBox(height: 5),
           Text(

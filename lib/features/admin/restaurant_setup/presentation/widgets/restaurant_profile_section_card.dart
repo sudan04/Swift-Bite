@@ -35,7 +35,7 @@ class RestaurantProfileSectionCard extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 16,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
               color: palette.textSecondary,

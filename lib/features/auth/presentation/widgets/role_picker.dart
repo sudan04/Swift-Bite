@@ -68,7 +68,7 @@ class _RolePickerState extends State<RolePicker> {
                       Text(
                         r.label,
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: isSelected
                               ? palette.brandOrangeDark

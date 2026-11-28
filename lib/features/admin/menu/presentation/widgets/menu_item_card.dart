@@ -65,7 +65,7 @@ class MenuItemCard extends StatelessWidget {
                       Text(
                         'Unavailable',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: palette.textMuted,
                         ),
                       ),

@@ -57,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         textAlign: TextAlign.left,
                         style: TextStyle(
                           color: p.brandOrange,
-                          fontSize: 36,
+                          fontSize: 32,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -65,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         "Sign in to continue",
                         textAlign: TextAlign.left,
-                        style: TextStyle(fontSize: 18, color: p.textSecondary),
+                        style: TextStyle(fontSize: 16, color: p.textSecondary),
                       ),
 
                       SizedBox(height: 20),
@@ -99,7 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               textAlign: TextAlign.end,
                               style: TextStyle(
                                 color: p.brandOrange,
-                                fontSize: 20,
+                                fontSize: 14,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -159,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             'or',
                             style: TextStyle(
                               color: p.textSecondary,
-                              fontSize: 22,
+                              fontSize: 14,
                             ),
                           ),
                           Expanded(
@@ -188,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 TextSpan(
                                   text: "Don't have an account?",
                                   style: TextStyle(
-                                    fontSize: 20,
+                                    fontSize: 14,
                                     color: p.textSecondary,
                                   ),
                                 ),
@@ -196,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   text: ' Sign up',
 
                                   style: TextStyle(
-                                    fontSize: 20,
+                                    fontSize: 14,
                                     color: p.brandOrange,
                                     fontWeight: FontWeight.bold,
                                   ),

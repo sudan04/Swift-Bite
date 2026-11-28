@@ -92,7 +92,7 @@ class _StatCard extends StatelessWidget {
         children: [
           Text(
             stat.label,
-            style: TextStyle(fontSize: 16, color: palette.textSecondary),
+            style: TextStyle(fontSize: 14, color: palette.textSecondary),
           ),
           const SizedBox(height: 6),
           Row(
@@ -131,7 +131,7 @@ class _StatCard extends StatelessWidget {
                   child: Text(
                     stat.subtitle!,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 14,
                       color: stat.subtitleColor ?? palette.textSecondary,
                     ),
                   ),

@@ -26,13 +26,13 @@ class RestaurantProfileInfoRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: TextStyle(fontSize: 16, color: palette.textSecondary),
+                style: TextStyle(fontSize: 14, color: palette.textSecondary),
               ),
               const SizedBox(height: 2),
               Text(
                 value.isEmpty ? '—' : value,
                 style: TextStyle(
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: palette.textPrimary,
                 ),

@@ -7,67 +7,89 @@ class OnboardingThirdScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              padding: EdgeInsets.all(8),
-              color: palette.surface2,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    "Pay your way",
-                    style: TextStyle(
-                      color: palette.textSecondary,
-                      fontSize: 18,
+                  Container(
+                    width: 112,
+                    height: 112,
+                    decoration: BoxDecoration(
+                      color: palette.brandOrangeLight,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.account_balance_wallet_outlined,
+                      color: palette.brandOrangeDark,
+                      size: 56,
                     ),
                   ),
-                  SizedBox(height: 15),
-                  PaymentMethodTile(
-                    title: "Khalti",
-                    iconText: "💜",
-                    titleColor: palette.brandPurple,
+                  const SizedBox(height: 22),
+                  Container(
+                    width: double.infinity,
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: palette.surface2,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: palette.border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Pay your way',
+                          style: TextStyle(
+                            color: palette.textSecondary,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        PaymentMethodTile(
+                          title: 'Cash on delivery',
+                          iconText: '💵',
+                          titleColor: palette.brandBlue,
+                        ),
+                      ],
+                    ),
                   ),
-
-                  PaymentMethodTile(
-                    title: "eSewa",
-                    iconText: "🟢",
-                    titleColor: palette.brandGreen,
+                  const SizedBox(height: 24),
+                  Text(
+                    'Easy payments, happy eating',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: palette.textPrimary,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      height: 1.2,
+                    ),
                   ),
-                  PaymentMethodTile(
-                    title: "Cash on delivery",
-                    iconText: "💵",
-                    titleColor: palette.brandBlue,
+                  const SizedBox(height: 14),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    child: Text(
+                      'Pay with cash when your order arrives. Simple, secure, and convenient.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: palette.textSecondary,
+                        fontSize: 16,
+                        height: 1.5,
+                      ),
+                    ),
                   ),
                 ],
               ),
             ),
-
-            SizedBox(height: 30),
-
-            Text(
-              "Easy payments, happy eating",
-              style: TextStyle(
-                color: palette.textPrimary,
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            SizedBox(height: 20),
-
-            Text(
-              "Pay with Khalti, eSewa, or cash on delivery. Secure, fast, and built for Nepal. Track your rider live on the map.",
-              style: TextStyle(color: palette.textSecondary, fontSize: 20),
-              softWrap: true,
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
@@ -79,6 +101,7 @@ class PaymentMethodTile extends StatelessWidget {
     required this.title,
     required this.iconText,
   });
+
   final Color titleColor;
   final String title;
   final String iconText;
@@ -87,23 +110,25 @@ class PaymentMethodTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+      margin: const EdgeInsets.only(top: 6),
       decoration: BoxDecoration(
         color: palette.surface1,
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListTile(
-        contentPadding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-        leading: Text(iconText, style: TextStyle(fontSize: 22)),
+        dense: true,
+        visualDensity: VisualDensity.compact,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        leading: Text(iconText, style: const TextStyle(fontSize: 20)),
         title: Text(
           title,
           style: TextStyle(
-            fontSize: 22,
+            fontSize: 16,
             color: titleColor,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        trailing: Icon(Icons.done, color: palette.brandGreen),
+        trailing: Icon(Icons.check_circle, color: palette.brandGreen),
       ),
     );
   }

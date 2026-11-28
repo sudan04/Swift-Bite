@@ -72,7 +72,7 @@ class _StepOneBasicInfoState extends State<StepOneBasicInfo> {
             >(
               selector: (_) => cubit.isStepValid(1),
               builder: (context, isValid) => SizedBox(
-                height: 60,
+                height: 48,
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: isValid
@@ -86,7 +86,7 @@ class _StepOneBasicInfoState extends State<StepOneBasicInfo> {
                     backgroundColor: palette.brandGreen,
                     foregroundColor: const Color(0xFF1E293B),
                   ),
-                  child: const Text('Next →', style: TextStyle(fontSize: 18)),
+                  child: const Text('Next →', style: TextStyle(fontSize: 14)),
                 ),
               ),
             ),

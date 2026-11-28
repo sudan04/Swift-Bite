@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:swift_bite/core/theme/app_palette.dart';
 
 class OnboardingSecondScreen extends StatelessWidget {
@@ -7,59 +6,60 @@ class OnboardingSecondScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = AppPalette.of(context);
-    return Container(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
-      margin: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            Lottie.asset(
-              "assets/lotties/delivery_map.json",
-              height: (MediaQuery.sizeOf(context).height * 0.3).clamp(170, 250),
-            ),
-            SizedBox(height: 10),
+    final palette = AppPalette.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final imageHeight = (constraints.maxHeight * 0.44)
+            .clamp(180.0, 280.0)
+            .toDouble();
+        final imageWidth = (MediaQuery.sizeOf(context).width * 0.9)
+            .clamp(260.0, 440.0)
+            .toDouble();
 
-            Container(
-              width: (MediaQuery.widthOf(context) * 0.5).clamp(200, 320),
-              height: 30,
-              decoration: BoxDecoration(
-                color: p.brandOrange,
-                borderRadius: BorderRadius.circular(17),
-              ),
-              child: Center(
-                child: Text(
-                  "Find nearby restaurants",
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(0xFF1E293B),
-                    fontSize: 18,
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/auth/onboarding_map.png',
+                    width: imageWidth,
+                    height: imageHeight,
+                    fit: BoxFit.contain,
                   ),
-                ),
+                  const SizedBox(height: 22),
+                  Text(
+                    'Find the best food near you',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: palette.textPrimary,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      height: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    child: Text(
+                      'Browse local restaurants around Kathmandu. Find a meal you love and order in seconds.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: palette.textSecondary,
+                        fontSize: 16,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-
-            SizedBox(height: 30),
-
-            Text(
-              "Find the best food near you",
-              style: TextStyle(
-                color: p.textPrimary,
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            SizedBox(height: 20),
-
-            Text(
-              "Browse hundreds of local restaurants around Kathmandu. Filter by cuisine, rating, or delivery time and order in seconds.",
-              style: TextStyle(color: p.textSecondary, fontSize: 20),
-              softWrap: true,
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

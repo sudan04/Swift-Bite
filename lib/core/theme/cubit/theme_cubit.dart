@@ -8,7 +8,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
   // Call this once on app start to restore saved preference
   Future<void> loadSavedTheme() async {
     final saved = SharedPrefsService.themeMode;
-    emit(_fromString(saved ?? "system"));
+    emit(_fromString(saved ?? 'light'));
   }
 
   void setLight() => _set(ThemeMode.light);

@@ -59,7 +59,7 @@ class _MenuItemPhotoUploadBoxState extends State<MenuItemPhotoUploadBox> {
                   children: const [
                     Icon(LineIcons.utensils, size: 60),
                     SizedBox(height: 15),
-                    Text("Upload dish image", style: TextStyle(fontSize: 20)),
+                    Text("Upload dish image", style: TextStyle(fontSize: 16)),
                   ],
                 ),
               ),

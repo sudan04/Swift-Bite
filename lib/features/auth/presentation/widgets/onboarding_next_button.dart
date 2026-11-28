@@ -18,7 +18,7 @@ class OnboardingNextButton extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 60,
+          height: 52,
           padding: EdgeInsets.symmetric(vertical: 8, horizontal: 20),
           decoration: BoxDecoration(
             color: p.brandOrange,
@@ -32,7 +32,7 @@ class OnboardingNextButton extends StatelessWidget {
                 isGetStartedButton ? "Get started" : "Next",
                 style: TextStyle(
                   color: const Color(0xFF1E293B),
-                  fontSize: 20,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
               ),

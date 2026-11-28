@@ -12,7 +12,7 @@ class OnboardingBackButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 20),
-        height: 60,
+        height: 52,
         decoration: BoxDecoration(
           border: Border.all(color: palette.borderStrong, width: 2),
           borderRadius: BorderRadius.circular(16),
@@ -28,7 +28,7 @@ class OnboardingBackButton extends StatelessWidget {
                 "Back",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: palette.textSecondary,
                 ),
