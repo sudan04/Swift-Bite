@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:swift_bite/core/theme/app_palette.dart';
 
 class CustomTimePicker extends StatelessWidget {
   final String labelText;
@@ -14,6 +15,7 @@ class CustomTimePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -22,7 +24,9 @@ class CustomTimePicker extends StatelessWidget {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w600,
-            color: selectedTime != null ? Colors.black87 : Colors.grey[600],
+            color: selectedTime != null
+                ? palette.textPrimary
+                : palette.textSecondary,
           ),
         ),
         const SizedBox(height: 8),
@@ -42,9 +46,9 @@ class CustomTimePicker extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey),
+              border: Border.all(color: palette.borderStrong),
               borderRadius: BorderRadius.circular(8),
-              color: Colors.white70,
+              color: palette.surface1,
             ),
 
             child: Row(
@@ -59,8 +63,8 @@ class CustomTimePicker extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     color: selectedTime != null
-                        ? Colors.black87
-                        : Colors.grey[600],
+                        ? palette.textPrimary
+                        : palette.textSecondary,
                   ),
                 ),
               ],

@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:swift_bite/core/theme/app_palette.dart';
 
 class OnboardingNextButton extends StatelessWidget {
-  const OnboardingNextButton({super.key, this.isGetStartedButton = false, this.onTap});
+  const OnboardingNextButton({
+    super.key,
+    this.isGetStartedButton = false,
+    this.onTap,
+  });
   final VoidCallback? onTap;
 
   final bool isGetStartedButton;
@@ -27,16 +31,16 @@ class OnboardingNextButton extends StatelessWidget {
               Text(
                 isGetStartedButton ? "Get started" : "Next",
                 style: TextStyle(
-                  color: Color(0xffFFFFFF),
+                  color: const Color(0xFF1E293B),
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-        
+
               if (!isGetStartedButton) ...[
                 SizedBox(width: 8),
-        
-                Icon(Icons.arrow_forward, color: Color(0xffFFFFFF)),
+
+                Icon(Icons.arrow_forward, color: const Color(0xFF1E293B)),
               ],
             ],
           ),

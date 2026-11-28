@@ -15,7 +15,6 @@ class UserSignUp implements Usecase<UserEntity, UserSignUpParams> {
       email: params.email,
       password: params.password,
       phone: params.phone,
-      role: params.role,
     );
   }
 }
@@ -25,13 +24,11 @@ class UserSignUpParams {
   final String email;
   final String password;
   final String phone;
-  final String role;
 
   UserSignUpParams({
     required this.name,
     required this.email,
     required this.password,
     required this.phone,
-    required this.role,
   });
 }

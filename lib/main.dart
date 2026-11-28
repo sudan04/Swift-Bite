@@ -7,11 +7,14 @@ import 'package:swift_bite/core/theme/app_theme.dart';
 import 'package:swift_bite/core/theme/cubit/theme_cubit.dart';
 import 'package:swift_bite/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:swift_bite/features/customer/home/presentation/bloc/customer_home_bloc.dart';
-import 'package:swift_bite/features/restaurant/presentation/bloc/menu_items_bloc.dart';
-import 'package:swift_bite/features/restaurant/presentation/bloc/restaurant_profile_bloc.dart';
-import 'package:swift_bite/splash_screen.dart';
-import 'package:swift_bite/features/restaurant_registration/presentation/bloc/restaurant_registration_bloc.dart';
-import 'package:swift_bite/features/restaurant_registration/presentation/cubit/restaurant_registration_form_cubit.dart';
+import 'package:swift_bite/features/customer/home/presentation/bloc/customer_menu_bloc.dart';
+import 'package:swift_bite/features/customer/home/presentation/bloc/customer_restaurant_profile_bloc.dart';
+import 'package:swift_bite/features/customer/orders/presentation/bloc/order_placement_bloc.dart';
+import 'package:swift_bite/features/admin/menu/presentation/bloc/menu_items_bloc.dart';
+import 'package:swift_bite/features/admin/restaurant_setup/presentation/bloc/restaurant_profile_bloc.dart';
+import 'package:swift_bite/features/auth/presentation/screens/splash_screen.dart';
+import 'package:swift_bite/features/admin/restaurant_setup/presentation/bloc/restaurant_registration_bloc.dart';
+import 'package:swift_bite/features/admin/restaurant_setup/presentation/cubit/restaurant_registration_form_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,6 +39,11 @@ void main() async {
         BlocProvider(create: (_) => serviceLocator<MenuBloc>()),
         BlocProvider(create: (_) => serviceLocator<RestaurantProfileBloc>()),
         BlocProvider(create: (_) => serviceLocator<CustomerHomeBloc>()),
+        BlocProvider(create: (_) => serviceLocator<CustomerMenuBloc>()),
+        BlocProvider(
+          create: (_) => serviceLocator<CustomerRestaurantProfileBloc>(),
+        ),
+        BlocProvider(create: (_) => serviceLocator<OrderPlacementBloc>()),
       ],
       child: SwiftBiteApp(),
     ),

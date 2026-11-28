@@ -61,7 +61,7 @@ class AppTextStyles {
   static TextStyle button(AppPalette p) => TextStyle(
     fontSize: 13,
     fontWeight: FontWeight.w600,
-    color: Colors.white,
+    color: const Color(0xFF1E293B),
     letterSpacing: 0.2,
   );
 

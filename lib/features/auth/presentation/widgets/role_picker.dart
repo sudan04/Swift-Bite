@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:swift_bite/core/common/models/user_roles.dart';
+import 'package:swift_bite/core/theme/app_palette.dart';
 
 class RolePicker extends StatefulWidget {
   final ValueChanged<String> onRoleSelected;
@@ -20,7 +21,6 @@ class _RolePickerState extends State<RolePicker> {
 
   static const _roles = [
     (role: UserRoles.customer, emoji: '🧑', label: 'Customer'),
-    (role: UserRoles.restaurant, emoji: '🍴', label: 'Restaurant'),
   ];
 
   @override
@@ -30,6 +30,7 @@ class _RolePickerState extends State<RolePicker> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -50,12 +51,12 @@ class _RolePickerState extends State<RolePicker> {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected ? const Color(0xFFFFF3E9) : Colors.white,
+                    color: isSelected
+                        ? palette.brandOrangeLight
+                        : palette.surface2,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: isSelected
-                          ? const Color(0xFFFF7A1E)
-                          : Colors.grey.shade300,
+                      color: isSelected ? palette.brandOrange : palette.border,
                       width: isSelected ? 1.5 : 1,
                     ),
                   ),
@@ -70,8 +71,8 @@ class _RolePickerState extends State<RolePicker> {
                           fontSize: 22,
                           fontWeight: FontWeight.w600,
                           color: isSelected
-                              ? const Color(0xFFFF7A1E)
-                              : Colors.grey.shade700,
+                              ? palette.brandOrangeDark
+                              : palette.textSecondary,
                         ),
                       ),
                     ],

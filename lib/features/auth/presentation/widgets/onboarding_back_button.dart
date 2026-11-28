@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:swift_bite/core/theme/app_palette.dart';
 
 class OnboardingBackButton extends StatelessWidget {
   const OnboardingBackButton({super.key, this.onTap});
@@ -6,13 +7,14 @@ class OnboardingBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 20),
         height: 60,
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey, width: 2),
+          border: Border.all(color: palette.borderStrong, width: 2),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -28,7 +30,7 @@ class OnboardingBackButton extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xff64748B),
+                  color: palette.textSecondary,
                 ),
               ),
             ),

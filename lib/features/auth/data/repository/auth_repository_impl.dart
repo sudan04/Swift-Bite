@@ -33,7 +33,6 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
     required String phone,
-    required String role,
   }) async {
     return _getUser(
       () async => await authRemoteDataSource.signup(
@@ -41,7 +40,6 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         password: password,
         phone: phone,
-        role: role,
       ),
     );
   }

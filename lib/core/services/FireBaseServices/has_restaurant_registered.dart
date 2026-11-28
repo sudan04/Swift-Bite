@@ -12,7 +12,7 @@ Future<bool> hasRestaurantRegistered() async {
 
   final restaurantData = await FirebaseFirestore.instance
       .collection(FirebaseCollections.restaurantCollection)
-      .doc(user.uid)
+      .doc(FirebaseCollections.restaurantDocument)
       .get();
 
   final registered = restaurantData.exists;

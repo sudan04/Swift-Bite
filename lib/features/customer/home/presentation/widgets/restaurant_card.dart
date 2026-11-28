@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:swift_bite/core/theme/app_palette.dart';
 import '../../domain/entities/customer_restaurant_entity.dart';
 
 class RestaurantCard extends StatelessWidget {
@@ -9,16 +10,17 @@ class RestaurantCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: palette.surface2,
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 10,
               offset: const Offset(0, 3),
             ),
@@ -35,9 +37,9 @@ class RestaurantCard extends StatelessWidget {
                       height: 64,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) =>
-                          _placeholder(),
+                          _placeholder(context),
                     )
-                  : _placeholder(),
+                  : _placeholder(context),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -54,16 +56,16 @@ class RestaurantCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     restaurant.cuisineType,
-                    style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: palette.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   if (restaurant.deliveryFee != null)
                     Text(
                       'Delivery ₨ ${restaurant.deliveryFee!.toStringAsFixed(0)}',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey.shade500,
-                      ),
+                      style: TextStyle(fontSize: 14, color: palette.textMuted),
                     ),
                 ],
               ),
@@ -74,12 +76,13 @@ class RestaurantCard extends StatelessWidget {
     );
   }
 
-  Widget _placeholder() {
+  Widget _placeholder(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Container(
       width: 64,
       height: 64,
-      color: const Color(0xFFF1F5F9),
-      child: const Icon(Icons.storefront, color: Colors.grey),
+      color: palette.surface1,
+      child: Icon(Icons.storefront, color: palette.textSecondary),
     );
   }
 }

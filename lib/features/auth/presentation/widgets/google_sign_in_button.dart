@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:swift_bite/core/theme/app_palette.dart';
 
 class GoogleSignInButton extends StatelessWidget {
   const GoogleSignInButton({super.key, this.onTap});
@@ -8,15 +9,13 @@ class GoogleSignInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Container(
       padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       height: 60,
       decoration: BoxDecoration(
-        color: Color(0xffEEF2F6),
-        border: Border.all(
-          color: const Color.fromARGB(255, 175, 148, 148),
-          width: 0.6,
-        ),
+        color: palette.surface2,
+        border: Border.all(color: palette.borderStrong, width: 0.6),
         borderRadius: BorderRadius.circular(15),
       ),
       child: GestureDetector(
@@ -36,7 +35,7 @@ class GoogleSignInButton extends StatelessWidget {
               "Continue with Google",
               style: TextStyle(
                 fontSize: 22,
-                color: Colors.black,
+                color: palette.textPrimary,
                 fontWeight: FontWeight.w400,
               ),
             ),

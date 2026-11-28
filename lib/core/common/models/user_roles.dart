@@ -1,4 +1,5 @@
 class UserRoles {
   static const customer = 'customer';
-  static const restaurant = 'restaurant';
+  static const admin = 'admin';
+  static const delivery = 'delivery';
 }

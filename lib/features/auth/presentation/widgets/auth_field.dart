@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:swift_bite/core/theme/app_palette.dart';
 
 class AuthField extends StatelessWidget {
   const AuthField({
@@ -8,16 +9,19 @@ class AuthField extends StatelessWidget {
     required this.hintText,
     this.obscuredText = false,
     required this.validator,
+    this.textInputType,
   });
 
   final TextEditingController emailController;
   final String labelText;
   final String hintText;
   final bool obscuredText;
-  final String? Function(String?)? validator; 
+  final String? Function(String?)? validator;
+  final TextInputType? textInputType;
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -26,7 +30,7 @@ class AuthField extends StatelessWidget {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Color(0xff8390A2),
+            color: palette.textSecondary,
           ),
         ),
         TextFormField(
@@ -36,9 +40,10 @@ class AuthField extends StatelessWidget {
           decoration: InputDecoration(
             hint: Text(
               hintText,
-              style: TextStyle(fontSize: 18, color: Color(0xff94A3B8)),
+              style: TextStyle(fontSize: 18, color: palette.textMuted),
             ),
           ),
+          keyboardType: textInputType ?? TextInputType.text,
           style: TextStyle(fontSize: 18),
         ),
       ],

@@ -31,67 +31,127 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
        _userSignOut = userSignOut,
        _appUserCubit = appUserCubit,
        super(AuthInitial()) {
-    on<AuthEvent>((_, emit) => emit(AuthLoading()));
     on<AuthSignUpRequested>(_onAuthSignUp);
     on<AuthSignInRequested>(_onAuthLogIn);
     on<AuthSignOutRequested>(_onAuthLogOut);
     on<AuthIsUserLoggedIn>(_onAuthIsUserLoggedIn);
   }
 
-  void _onAuthSignUp(AuthSignUpRequested event, Emitter<AuthState> emit) async {
+  Future<void> _onAuthSignUp(
+    AuthSignUpRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
     final res = await _userSignUp(
       UserSignUpParams(
         name: event.name,
         email: event.email,
         password: event.password,
         phone: event.phone,
-        role: event.role,
       ),
     );
 
-    res.fold((failure) => emit(AuthFailure(message: failure.message)), (user) {
-      SharedPrefsService.setLoggedIn(role: user.role, userId: user.id);
-      _emitAuthSuccess(user, emit);
-    });
+    if (res.isLeft()) {
+      emit(
+        AuthFailure(
+          message: res.getLeft().match(
+            () => 'Unknown error',
+            (failure) => failure.message,
+          ),
+        ),
+      );
+      return;
+    }
+
+    final user = res.getRight().match(
+      () => throw StateError('Signup returned no user'),
+      (value) => value,
+    );
+    await _completeLogin(user, emit);
   }
 
-  void _onAuthLogIn(AuthSignInRequested event, Emitter<AuthState> emit) async {
+  Future<void> _onAuthLogIn(
+    AuthSignInRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
     final res = await _userLogIn(
       UserSigninParams(email: event.email, password: event.password),
     );
 
-    res.fold((failure) => emit(AuthFailure(message: failure.message)), (user) {
-      SharedPrefsService.setLoggedIn(role: user.role, userId: user.id);
-      _emitAuthSuccess(user, emit);
-    });
+    if (res.isLeft()) {
+      emit(
+        AuthFailure(
+          message: res.getLeft().match(
+            () => 'Unknown error',
+            (failure) => failure.message,
+          ),
+        ),
+      );
+      return;
+    }
+
+    final user = res.getRight().match(
+      () => throw StateError('Login returned no user'),
+      (value) => value,
+    );
+    await _completeLogin(user, emit);
   }
 
-  void _onAuthLogOut(
+  Future<void> _onAuthLogOut(
     AuthSignOutRequested event,
     Emitter<AuthState> emit,
   ) async {
+    emit(AuthLoading());
     final res = await _userSignOut(NoParams());
 
-    res.fold((failure) => emit(AuthFailure(message: failure.message)), (msg) {
-      SharedPrefsService.logout;
-      emit(AuthSignOutSuccessfull());
-    });
+    if (res.isLeft()) {
+      emit(
+        AuthFailure(
+          message: res.getLeft().match(
+            () => 'Unknown error',
+            (failure) => failure.message,
+          ),
+        ),
+      );
+      return;
+    }
+
+    await SharedPrefsService.logout();
+    _appUserCubit.updateUser(null);
+    emit(AuthSignOutSuccessfull());
   }
 
-  void _onAuthIsUserLoggedIn(
+  Future<void> _onAuthIsUserLoggedIn(
     AuthIsUserLoggedIn event,
     Emitter<AuthState> emit,
   ) async {
+    emit(AuthLoading());
     final res = await _currentUser(NoParams());
 
-    res.fold((failure) => emit(AuthFailure(message: failure.message)), (user) {
-      _appUserCubit.updateUser(user);
-      SharedPrefsService.setLoggedIn(role: user.role, userId: user.id);
-      emit(AuthLoggedInChecked());
-    });
+    if (res.isLeft()) {
+      emit(
+        AuthFailure(
+          message: res.getLeft().match(
+            () => 'Unknown error',
+            (failure) => failure.message,
+          ),
+        ),
+      );
+      return;
+    }
+
+    final user = res.getRight().match(
+      () => throw StateError('Current user lookup returned no user'),
+      (value) => value,
+    );
+    _appUserCubit.updateUser(user);
+    await SharedPrefsService.setLoggedIn(role: user.role, userId: user.id);
+    emit(AuthLoggedInChecked());
   }
 
-  void _emitAuthSuccess(UserEntity user, Emitter<AuthState> emit) {
+  Future<void> _completeLogin(UserEntity user, Emitter<AuthState> emit) async {
+    await SharedPrefsService.setLoggedIn(role: user.role, userId: user.id);
     _appUserCubit.updateUser(user);
     emit(AuthSuccess(user: user));
   }

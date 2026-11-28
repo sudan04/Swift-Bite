@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:swift_bite/core/common/models/user_roles.dart';
 import 'package:swift_bite/core/constants/firebase_constants/collections/firebase_collections.dart';
 import 'package:swift_bite/core/error/exceptions/server_exception.dart';
 import 'package:swift_bite/features/auth/data/models/user_model.dart';
@@ -12,7 +13,6 @@ abstract interface class AuthRemoteDataSource {
     required String email,
     required String password,
     required String phone,
-    required String role,
   });
 
   Future<UserModel> signin({required String email, required String password});
@@ -66,7 +66,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String email,
     required String password,
     required String phone,
-    required String role,
   }) async {
     try {
       final UserCredential response = await fireAuth
@@ -83,7 +82,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         name: name,
         email: email,
         phone: phone,
-        role: role,
+        role: UserRoles.customer,
       );
 
       await fireStore
@@ -117,7 +116,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         return UserModel.fromJson(userDoc.data()!);
       }
 
-      return null;  
+      return null;
     } catch (e) {
       throw ServerException(e.toString());
     }

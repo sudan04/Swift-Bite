@@ -28,11 +28,11 @@ class AppTheme {
       colorScheme: ColorScheme(
         brightness: brightness,
         primary: p.brandOrange,
-        onPrimary: Colors.white,
+        onPrimary: const Color(0xFF1E293B),
         secondary: p.brandGreen,
-        onSecondary: Colors.white,
+        onSecondary: const Color(0xFF1E293B),
         error: p.brandRed,
-        onError: Colors.white,
+        onError: const Color(0xFF1E293B),
         surface: p.surface2,
         onSurface: p.textPrimary,
       ),
@@ -100,7 +100,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: p.brandOrange,
-          foregroundColor: Colors.white,
+          foregroundColor: const Color(0xFF1E293B),
           elevation: 0,
           minimumSize: const Size.fromHeight(48),
           shape: RoundedRectangleBorder(
@@ -159,7 +159,7 @@ class AppTheme {
       ),
 
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: const Color.fromARGB(255, 229, 214, 214),
+        backgroundColor: p.surface2,
         contentTextStyle: AppTextStyles.body(
           p,
         ).copyWith(color: p.textPrimary, fontSize: 18),

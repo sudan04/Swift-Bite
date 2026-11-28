@@ -32,6 +32,9 @@ Future<void> initDependencies() async {
   _initMenu();
   _initRestaurantProfile();
   _initCustomerHome();
+  _initCart();
+  _initOrders();
+  _initDeliveryStaff();
 }
 
 void _initAuth() {
@@ -88,6 +91,9 @@ void _initRestaurantRegistration() {
     )
     ..registerLazySingleton<RegisterRestaurant>(
       () => RegisterRestaurant(repository: serviceLocator()),
+    )
+    ..registerLazySingleton<GetRestaurantSetup>(
+      () => GetRestaurantSetup(repository: serviceLocator()),
     )
     ..registerFactory<RestaurantRegistrationSubmitBloc>(
       () => RestaurantRegistrationSubmitBloc(useCase: serviceLocator()),
@@ -163,5 +169,57 @@ void _initCustomerHome() {
     )
     ..registerFactory<CustomerHomeBloc>(
       () => CustomerHomeBloc(getAllRestaurants: serviceLocator()),
+    )
+    ..registerFactory<CustomerMenuBloc>(
+      () => CustomerMenuBloc(watchMenuItems: serviceLocator()),
+    )
+    ..registerFactory<CustomerRestaurantProfileBloc>(
+      () =>
+          CustomerRestaurantProfileBloc(getRestaurantProfile: serviceLocator()),
+    );
+}
+
+void _initCart() {
+  serviceLocator
+    ..registerLazySingleton<CartRepository>(
+      () => CartRepositoryImpl(dataSource: CartLocalDataSource.instance),
+    )
+    ..registerFactory<CartController>(
+      () => CartController(repository: serviceLocator()),
+    );
+}
+
+void _initOrders() {
+  serviceLocator
+    ..registerLazySingleton<OrderRemoteDataSource>(
+      () => OrderRemoteDataSourceImpl(firestore: serviceLocator()),
+    )
+    ..registerLazySingleton<OrderRepository>(
+      () => OrderRepositoryImpl(remoteDataSource: serviceLocator()),
+    )
+    ..registerLazySingleton<PlaceOrder>(
+      () => PlaceOrder(repository: serviceLocator()),
+    )
+    ..registerLazySingleton<WatchCustomerOrders>(
+      () => WatchCustomerOrders(repository: serviceLocator()),
+    )
+    ..registerLazySingleton<WatchRecentOrders>(
+      () => WatchRecentOrders(repository: serviceLocator()),
+    )
+    ..registerLazySingleton<UpdateOrderStatus>(
+      () => UpdateOrderStatus(repository: serviceLocator()),
+    )
+    ..registerFactory<OrderPlacementBloc>(
+      () => OrderPlacementBloc(placeOrder: serviceLocator()),
+    );
+}
+
+void _initDeliveryStaff() {
+  serviceLocator
+    ..registerLazySingleton<DeliveryStaffRemoteDataSource>(
+      () => DeliveryStaffRemoteDataSourceImpl(firestore: serviceLocator()),
+    )
+    ..registerLazySingleton<DeliveryStaffRepository>(
+      () => DeliveryStaffRepositoryImpl(dataSource: serviceLocator()),
     );
 }

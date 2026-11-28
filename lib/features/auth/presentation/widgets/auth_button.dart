@@ -36,7 +36,7 @@ class AuthButton extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                  color: Color(0xffFFFFFF),
+                  color: const Color(0xFF1E293B),
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
